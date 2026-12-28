@@ -31,3 +31,17 @@ export async function fetchProducts(filters: string[]): Promise<Product[]> {
     return [];
   }
 }
+
+export async function fetchProduct(id: number): Promise<Product | undefined> {
+  const url = new URL(`/api/products/${id}`, window.location.origin);
+  // fun fact: an empty array != null
+  const response = await fetch(url);
+
+  if (response.ok) {
+    const json = await response.json();
+    return json;
+  } else {
+    alert("Somethings gone wrong :( " + response.status);
+    return;
+  }
+}

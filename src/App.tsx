@@ -1,54 +1,28 @@
-import Header from "./components/general/Header";
-import ItemCard from "./components/products/ItemCard";
-import Footer from "./components/general/Footer";
-import FilterSidebar from "./components/sidebar/FilterSidebar";
-import { useState, useEffect } from "react";
-import type { Product, Category } from "./types";
-import { fetchProducts, fetchCategories } from "./fetch";
+import { Routes, Route } from "react-router";
+import Products from "./pages/Products";
+import Home from "./pages/Home";
+import NotFound from "./pages/NotFound";
+import Layout from "./pages/Layout";
+import ProductDetails from "./pages/ProductDetails";
+import CartContent from "./pages/CartContent";
+import { Cart } from "./Cart";
+import { useState } from "react";
+import type { CartLine } from "./types";
 
 function App() {
-  const [products, setProducts] = useState<Product[]>([]);
-  const [filters, setFilters] = useState<string[]>([]);
-  const [allCategories, setAllCategories] = useState<Category[]>([]);
-
-  useEffect(() => {
-    async function wait() {
-      setAllCategories(await fetchCategories());
-    }
-    wait();
-  }, []);
-
-  useEffect(() => {
-    async function wait() {
-      setProducts(await fetchProducts(filters));
-    }
-    wait();
-  }, [filters]);
-
-  const renderedCards = products.map((product) => (
-    <ItemCard
-      key={product.id}
-      name={product.name}
-      price={product.price}
-      stock={product.stock}
-      category={product.category}
-    />
-  ));
-
+  const [cart, setCart] = useState<CartLine[]>([]);
   return (
-    <div>
-      <Header />
-      <div className="flex gap-8">
-        <FilterSidebar
-          categories={allCategories}
-          filterStateFunc={setFilters}
-          filterState={filters}
-        />
-        <div className="m-4 grid grow grid-cols-3 gap-8">{renderedCards}</div>
-      </div>
-
-      <Footer />
-    </div>
+    <Cart value={{ cart, setCart }}>
+      <Routes>
+        <Route element={<Layout />}>
+          <Route path="/products" element={<Products />} />
+          <Route path="/" element={<Home />} />
+          <Route path="*" element={<NotFound />} />
+          <Route path="/products/:id" element={<ProductDetails />} />
+          <Route path="/cart" element={<CartContent />} />
+        </Route>
+      </Routes>
+    </Cart>
   );
 }
 

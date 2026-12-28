@@ -29,3 +29,7 @@ dist-ssr
 database.db
 backend/__pycache__
 .env
+
+
+# Project management
+TODO.md

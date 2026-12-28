@@ -1,4 +1,5 @@
 import os
+from contextlib import asynccontextmanager
 from typing import Annotated
 
 from dotenv import load_dotenv
@@ -46,7 +47,6 @@ class ProductsResponse(SQLModel):
 
 
 db_url = os.getenv("DATABASE_URL", "url not found in .env :(")
-
 db_connection_args = {}
 db_engine = create_engine(db_url, connect_args=db_connection_args)
 
@@ -62,8 +62,15 @@ def get_session():
 
 SessionDep = Annotated[Session, Depends(get_session)]
 
+
 # backend
-app = FastAPI()
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    create_db_and_tables()
+    yield
+
+
+app = FastAPI(lifespan=lifespan)
 
 app.add_middleware(
     CORSMiddleware,
@@ -71,11 +78,6 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
-
-
-@app.on_event("startup")
-def on_startup():
-    create_db_and_tables()
 
 
 @app.get("/api")

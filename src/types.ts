@@ -10,3 +10,7 @@ export interface Product {
   category_id: number;
   category: Category;
 }
+export interface CartLine {
+  product: Product;
+  amount: number;
+}

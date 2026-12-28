@@ -11,6 +11,8 @@ services:
       timeout: 5s
       retries: 10
   backend:
+    ports:
+      - "127.0.0.1:8000:8000"
     restart: unless-stopped
     build: ./backend
     environment:

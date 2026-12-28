@@ -1,35 +1,61 @@
+import { Link } from "react-router";
 import mark from "/src/assets/wyrmhoard-mark-currentcolor.svg?raw";
+import { useContext } from "react";
+import { Cart } from "../../Cart";
 
 const Header = () => {
+  const cart = useContext(Cart);
+  let sum: number = 0;
+  cart.cart.forEach((item) => (sum += item.amount));
   return (
-    <div>
-      <div className="border-b-yellow-dim flex justify-between border-b px-12 py-2">
-        <div className="flex items-center gap-3">
+    <header className="border-b-yellow-dim bg-ink border-b">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-3 md:px-12">
+        <Link to="/" className="flex items-center gap-2">
           <div
-            className="text-yellow size-8 [&>svg]:size-full"
+            className="text-yellow size-6 shrink-0 [&>svg]:size-full"
             dangerouslySetInnerHTML={{ __html: mark }}
           />
-          <div className="text-cream font-jac text-xl">Wyrmhoard</div>
-        </div>
-        <div className="text-cream-muted font-vt flex items-center gap-5">
-          <div>dice</div>
-          <div>books</div>
-          <div>minis</div>
-          <div>accessories</div>
-        </div>
+          <span className="text-cream font-jac text-xl leading-none">
+            wyrmhoard
+          </span>
+        </Link>
+
+        <nav className="text-cream-muted font-vt flex items-center gap-6 text-sm">
+          <Link to="/products" className="hover:text-yellow">
+            dice
+          </Link>
+          <Link to="/products" className="hover:text-yellow">
+            books
+          </Link>
+          <Link to="/products" className="hover:text-yellow">
+            minis
+          </Link>
+          <Link to="/products" className="hover:text-yellow">
+            accessories
+          </Link>
+        </nav>
+
         <div className="flex items-center gap-4">
-          <div className="bg-surface border-yellow-dim text-test font-vt flex border px-4 py-2">
-            PLACEHOLDER
+          <div className="bg-surface border-yellow-dim font-vt flex items-center gap-1.5 border px-3 py-1 text-sm leading-none">
+            <span className="text-yellow">@ wyrm &raquo;</span>
+            <span
+              className="bg-yellow cursor-blink inline-block h-3.5 w-2"
+              aria-hidden="true"
+            />
+            <span className="text-cream-muted pr-6">search</span>
           </div>
-          <div className="border-yellow-dim relative border px-4 py-2">
-            <span className="border-yellow-dim text-test font-vt bg-ink absolute top-0 left-1 flex -translate-y-1/2 px-2">
-              haul
-            </span>
-            <div className="text-cream font-vt">stuff</div>
-          </div>
+
+          <Link to="/cart" className="group">
+            <div className="border-yellow-dim frame-interactive relative border px-3 py-1 text-sm leading-none">
+              <span className="text-cream-muted font-vt bg-ink group-hover:text-yellow absolute top-0 left-2 z-10 -translate-y-1/2 px-1 text-sm leading-none">
+                haul
+              </span>
+              <div className="text-cream font-vt">items [{sum}]</div>
+            </div>
+          </Link>
         </div>
       </div>
-    </div>
+    </header>
   );
 };
 
