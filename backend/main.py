@@ -1,5 +1,6 @@
 import os
 from contextlib import asynccontextmanager
+from enum import Enum
 from typing import Annotated
 
 from dotenv import load_dotenv
@@ -10,6 +11,12 @@ from sqlmodel import Field, Relationship, Session, SQLModel, col, create_engine,
 # NOTE: NEVER write SQL as an f string. it WILL make sql injection possible
 # NOTE: switched from pip to uv - do NOT use pip anymore - when switching machines do `uv sync`, to add a package do `uv add {package}` and to run the backend server do `uv run fastapi dev main.py`
 load_dotenv()
+
+
+class Role(str, Enum):
+    USER = "user"
+    ADMIN = "admin"
+    EMPLOYEE = "employee"
 
 
 # database
@@ -33,17 +40,17 @@ class Products(SQLModel, table=True):
     category: Categories = Relationship(back_populates="products")
 
 
-class CategoriesResponse(SQLModel):
-    id: int
-    name: str
+class Users(SQLModel, table=True):
+    # __tablename__ = "products"
 
-
-class ProductsResponse(SQLModel):
-    id: int
+    id: int = Field(default=None, primary_key=True)
     name: str
-    price: float
-    stock: int
-    category: CategoriesResponse
+    surname: str
+    address: str
+    email: str = Field(unique=True)
+    phone: int = Field(unique=True)
+    passwordHash: str
+    role: Role = Field(default=Role.USER)
 
 
 db_url = os.getenv("DATABASE_URL", "url not found in .env :(")
@@ -64,6 +71,32 @@ SessionDep = Annotated[Session, Depends(get_session)]
 
 
 # backend
+
+
+class UsersResponse(SQLModel):
+    id: int
+    name: str
+    surname: str
+    address: str
+    email: str
+    phone: int
+    passwordHash: str
+    role: Role
+
+
+class CategoriesResponse(SQLModel):
+    id: int
+    name: str
+
+
+class ProductsResponse(SQLModel):
+    id: int
+    name: str
+    price: float
+    stock: int
+    category: CategoriesResponse
+
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     create_db_and_tables()
