@@ -6,11 +6,16 @@ import Layout from "./pages/Layout";
 import ProductDetails from "./pages/ProductDetails";
 import CartContent from "./pages/CartContent";
 import { Cart } from "./Cart";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { CartLine } from "./types";
 
 function App() {
-  const [cart, setCart] = useState<CartLine[]>([]);
+  const [cart, setCart] = useState<CartLine[]>(
+    JSON.parse(localStorage.getItem("cart") || "[]"),
+  );
+  useEffect(() => {
+    localStorage.setItem("cart", JSON.stringify(cart));
+  }, [cart]);
   return (
     <Cart value={{ cart, setCart }}>
       <Routes>

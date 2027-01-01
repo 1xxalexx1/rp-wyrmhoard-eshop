@@ -69,6 +69,9 @@ const CartItem = ({ id, name, price, stock, category, amount }: CartProp) => {
           type="button"
           aria-label={`remove ${name} from your haul`}
           className="border-yellow-dim bg-ink text-cream-muted hover:border-yellow hover:bg-yellow hover:text-ink font-vt ml-auto flex size-12 shrink-0 cursor-pointer items-center justify-center border text-base leading-none sm:ml-0 md:size-[41px]"
+          onClick={() => {
+            setCart(cart.filter((x) => x.product.id != id));
+          }}
         >
           x
         </button>
@@ -78,3 +81,4 @@ const CartItem = ({ id, name, price, stock, category, amount }: CartProp) => {
 };
 
 export default CartItem;
+// get current item and remove it from the cart array
