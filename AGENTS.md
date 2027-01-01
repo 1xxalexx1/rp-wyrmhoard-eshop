@@ -9,7 +9,7 @@ Wyrmhoard is a fantasy / tabletop-RPG e-shop (dice, books, minis, accessories), 
 ## Rules for assistants (read first)
 
 1. **This is graded school work. Don't hand over full solutions.** Ask what Alex has tried, point at the problem, show the shape of the code. Give full code only after he has shown a real attempt or hit a specific wall. Tooling, config and docs chores can just be done.
-2. **AI use must be logged, and undisclosed AI use is graded 5.** The log is `ai-journal.md`. At the end of any session where you helped (explained, reviewed, debugged or wrote anything), draft one entry for it, and remind Alex once if he forgets. Draft only: he adds it himself or confirms before you write it. Never backdate or invent sessions; if you reconstruct one from commit dates, say so.
+2. **AI use must be logged, and undisclosed AI use is graded 5.** The log is `docs/ai-journal.md`. At the end of any session where you helped (explained, reviewed, debugged or wrote anything), draft one entry for it, and remind Alex once if he forgets. Draft only: he adds it himself or confirms before you write it. Never backdate or invent sessions; if you reconstruct one from commit dates, say so.
    - One bullet per entry, starting with the date as `yyyy-mm-dd` (`yyyy-mm-dd to yyyy-mm-dd` for a span).
    - Say what the assistant did (explained, reviewed, showed the shape, wrote code, and which file or feature) and what Alex did himself. Don't claim more or less than what happened.
    - First-person wording he can paste as-is ("Used Claude to ..."). Keep it short and specific, and flag anything you are unsure of.
@@ -27,7 +27,7 @@ Wyrmhoard is a fantasy / tabletop-RPG e-shop (dice, books, minis, accessories), 
 
 ## Commands
 
-Frontend, from the repo root:
+Frontend, from `frontend/`:
 
 - `npm install` once, then `npm run dev` (Vite, http://localhost:5173)
 - `npm run build` (runs `tsc -b` then `vite build`) and `npm run lint`
@@ -44,20 +44,26 @@ There are no automated tests yet.
 ## Layout
 
 ```
-src/
-  App.tsx                      page: owns products, categories and filters state
-  fetch.ts                     fetchCategories(), fetchProducts(filters)
-  types.ts                     Category, Product
-  main.tsx, style.css          entry point; Tailwind theme (yellow / dark grey / cream palette)
-  components/
-    general/                   Header, Footer, Toggle
-    products/                  ItemCard
-    sidebar/                   FilterSidebar (collapsible "Category" panel with Toggles)
+frontend/                      React app, its package.json, Dockerfile and Caddyfile
+  src/
+    App.tsx, main.tsx          routes and entry point
+    Cart.ts                    cart context
+    fetch.ts, types.ts         API calls and shared types
+    style.css                  Tailwind theme (yellow / dark grey / cream palette)
+    pages/                     Layout, Home, Products, ProductDetails, CartContent, NotFound
+    components/
+      general/                 Header, Footer, Toggle, CounterButton
+      products/                ItemCard
+      cart/                    CartItem
+      sidebar/                 FilterSidebar
 backend/
   main.py                      models, DB setup, routes
   populate.py                  seed script
-ai-journal.md                  AI-use log (see rules)
-database-diagram.drawio        ER diagram (drawn, only partly built)
+docs/
+  ai-journal.md                AI-use log (see rules)
+  database-diagram.drawio      ER diagram (drawn, only partly built)
+  design-doc.pdf               design doc
+compose.yaml                   db, backend and web services
 ```
 
 ## Current state
